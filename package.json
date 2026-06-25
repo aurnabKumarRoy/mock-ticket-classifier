@@ -1,0 +1,37 @@
+{
+  "name": "queuestorm-warmup-ticket-classifier",
+  "version": "1.0.0",
+  "description": "QueueStorm Warmup: Mock Preliminary Task — Automatic customer support ticket classification API",
+  "main": "server/server.js",
+  "scripts": {
+    "start": "node server/server.js",
+    "dev": "nodemon server/server.js",
+    "test": "node test/run-tests.js",
+    "test:e2e": "node test/run-e2e.js",
+    "test:all": "node test/run-tests.js && node test/run-e2e.js"
+  },
+  "keywords": [
+    "ticket",
+    "classification",
+    "support",
+    "express",
+    "nedb"
+  ],
+  "author": "QueueStorm Warmup Participant",
+  "license": "MIT",
+  "engines": {
+    "node": ">=16.0.0"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2",
+    "express-rate-limit": "^7.4.0",
+    "helmet": "^7.1.0",
+    "morgan": "^1.10.0",
+    "nedb-promises": "^6.2.3"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.4"
+  }
+}
