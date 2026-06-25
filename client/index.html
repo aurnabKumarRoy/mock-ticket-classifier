@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>QueueStorm — AI Ticket Classifier</title>
+  <meta name="description" content="Automatic customer support ticket classification API." />
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <nav class="nav">
+    <div class="nav-inner">
+      <a href="/" class="brand">
+        <span class="logo">Q</span>
+        <span>QueueStorm</span>
+      </a>
+      <div class="nav-links">
+        <a class="nav-link active" href="/">Home</a>
+        <a class="nav-link" href="/dashboard">Dashboard</a>
+        <a class="nav-link" href="/analytics">Analytics</a>
+        <button class="theme-toggle" aria-label="Toggle dark mode">🌙</button>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container">
+    <!-- HERO -->
+    <section class="hero">
+      <span class="eyebrow">QueueStorm Warmup · Mock Preliminary Task</span>
+      <h1>Sort tickets<br/>automatically.</h1>
+      <p>A production-ready API that classifies customer support tickets by case type, severity, department, and confidence.</p>
+      <div class="cta-row">
+        <a href="/dashboard" class="btn btn-primary">Open Dashboard →</a>
+        <a href="#api" class="btn btn-ghost">View API Docs</a>
+      </div>
+    </section>
+
+    <!-- FEATURES -->
+    <section class="section">
+      <div class="grid grid-3">
+        <div class="card">
+          <div class="icon-circle">🎯</div>
+          <h3>Smart classification</h3>
+          <p class="muted">Detects <code>wrong_transfer</code>, <code>payment_failed</code>, <code>refund_request</code>, <code>phishing_or_social_engineering</code> and more — with weighted confidence scoring.</p>
+        </div>
+        <div class="card">
+          <div class="icon-circle">⚡</div>
+          <h3>Fast & lightweight</h3>
+          <p class="muted">Rule-based classification engine with weighted confidence scoring — no external dependencies or database required.</p>
+        </div>
+        <div class="card">
+          <div class="icon-circle">🛡</div>
+          <h3>Safe by design</h3>
+          <p class="muted">Agent summaries never ask for OTPs, PINs, passwords, or card numbers. Phishing reports are automatically flagged for human review.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- LIVE TESTER -->
+    <section class="section">
+      <div class="section-title">
+        <div>
+          <h2>Try it now</h2>
+          <p>Type a ticket and see how it's classified in real time.</p>
+        </div>
+      </div>
+      <div class="grid grid-2">
+        <div class="card">
+          <h3 style="margin-bottom:1.25rem">Send a test ticket</h3>
+          <form id="quickForm">
+            <div class="form-row">
+              <div class="form-group">
+                <label for="q_ticket_id">Ticket ID</label>
+                <input id="q_ticket_id" class="input" type="text" value="T-LIVE-1" required />
+              </div>
+              <div class="form-group">
+                <label for="q_channel">Channel</label>
+                <select id="q_channel" class="select">
+                  <option value="app">App</option>
+                  <option value="web">Web</option>
+                  <option value="phone">Phone</option>
+                  <option value="email">Email</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="q_locale">Locale</label>
+              <select id="q_locale" class="select">
+                <option value="en">English</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="q_message">Message</label>
+              <textarea id="q_message" class="textarea" required>I sent 5000 taka to a wrong number this morning, please help me get it back</textarea>
+            </div>
+            <button type="submit" class="btn btn-primary" style="width:100%">Classify ticket →</button>
+          </form>
+        </div>
+
+        <div id="quickResult">
+          <div class="result-empty">
+            <span class="icon">📨</span>
+            <p>Submit a ticket to see the classification result here.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- API DOCS -->
+    <section class="section" id="api">
+      <div class="section-title">
+        <div>
+          <h2>API Documentation</h2>
+          <p>Simple JSON in, structured JSON out.</p>
+        </div>
+      </div>
+
+      <div class="endpoint">
+        <h3>
+          <span class="method get">GET</span>
+          <span class="path">/health</span>
+        </h3>
+        <p class="muted">Health-check endpoint. Returns 200 with the current timestamp.</p>
+        <pre class="json-viewer">{
+  "status": "healthy",
+  "timestamp": "2026-06-25T10:30:00.000Z"
+}</pre>
+      </div>
+
+      <div class="endpoint">
+        <h3>
+          <span class="method post">POST</span>
+          <span class="path">/sort-ticket</span>
+        </h3>
+        <p class="muted">Classifies a customer support ticket and returns a structured classification result.</p>
+        <p><strong style="font-size:0.85rem;text-transform:uppercase;letter-spacing:0.08em;color:var(--text-muted)">Request body</strong></p>
+        <pre class="json-viewer">{
+  "ticket_id": "T-001",
+  "channel": "app",
+  "locale": "en",
+  "message": "I sent 5000 taka to a wrong number this morning, please help me get it back"
+}</pre>
+        <p style="margin-top:1rem"><strong style="font-size:0.85rem;text-transform:uppercase;letter-spacing:0.08em;color:var(--text-muted)">Sample response</strong></p>
+        <pre class="json-viewer">{
+  "ticket_id": "T-001",
+  "case_type": "wrong_transfer",
+  "severity": "high",
+  "department": "dispute_resolution",
+  "agent_summary": "Customer reports sending money to an incorrect recipient and requests assistance in recovering the funds.",
+  "human_review_required": false,
+  "confidence": 0.99
+}</pre>
+      </div>
+    </section>
+
+    <!-- CURL -->
+    <section class="section">
+      <div class="section-title">
+        <div>
+          <h2>cURL quickstart</h2>
+          <p>Copy-paste into your terminal.</p>
+        </div>
+      </div>
+      <div class="endpoint">
+        <pre class="json-viewer">curl http://localhost:3000/health
+
+curl -X POST http://localhost:3000/sort-ticket \
+  -H "Content-Type: application/json" \
+  -d '{
+    "ticket_id":"T-002",
+    "channel":"app",
+    "locale":"en",
+    "message":"Payment failed but my balance is deducted. Please help!"
+  }'</pre>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      Built for the <strong>QueueStorm Warmup</strong> hackathon · MIT License
+    </div>
+  </footer>
+
+  <script src="/shared/constants.js"></script>
+  <script src="/script.js"></script>
+</body>
+</html>
